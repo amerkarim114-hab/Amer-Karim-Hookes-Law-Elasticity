@@ -1,0 +1,322 @@
+[
+  {
+    "name": "calibration example",
+    "input": "spring 10 .05",
+    "expected": [
+      200,
+      0.25,
+      0.25
+    ]
+  },
+  {
+    "name": "compression magnitude",
+    "input": "spring -10 -.05",
+    "expected": [
+      200,
+      0.25,
+      0.25
+    ]
+  },
+  {
+    "name": "known stiffness example",
+    "input": "extension 200 12",
+    "expected": [
+      0.06,
+      0.36
+    ]
+  },
+  {
+    "name": "negative force produces negative extension",
+    "input": "extension 200 -12",
+    "expected": [
+      -0.06,
+      0.36
+    ]
+  },
+  {
+    "name": "zero applied force",
+    "input": "extension 100 0",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "single spring",
+    "input": "springs 200",
+    "expected": [
+      200,
+      200
+    ]
+  },
+  {
+    "name": "three equal springs",
+    "input": "springs 300 300 300",
+    "expected": [
+      900,
+      100
+    ]
+  },
+  {
+    "name": "unequal springs",
+    "input": "springs 6 12 4",
+    "expected": [
+      22,
+      2
+    ]
+  },
+  {
+    "name": "pair worked example",
+    "input": "pair 200 300 12",
+    "expected": [
+      500,
+      120,
+      0.024,
+      0.1,
+      0.144,
+      0.6,
+      0.744
+    ]
+  },
+  {
+    "name": "pair symmetry",
+    "input": "pair 300 200 12",
+    "expected": [
+      500,
+      120,
+      0.024,
+      0.1,
+      0.144,
+      0.6,
+      0.744
+    ]
+  },
+  {
+    "name": "wire example",
+    "input": "wire 100 2 1000 .5",
+    "expected": [
+      3.141592653589793,
+      31.830988618379067,
+      0.0005,
+      63661.97723675814,
+      63.66197723675813,
+      63.66197723675813,
+      200
+    ]
+  },
+  {
+    "name": "zero wire load",
+    "input": "wire 0 2 1000 .5",
+    "expected": [
+      3.141592653589793,
+      0,
+      0.0005,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "work stretching",
+    "input": "work 200 0 .1",
+    "expected": [
+      1
+    ]
+  },
+  {
+    "name": "work releasing",
+    "input": "work 200 .1 .05",
+    "expected": [
+      -0.75
+    ]
+  },
+  {
+    "name": "zero calibration force",
+    "input": "spring 0 .1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "zero calibration extension",
+    "input": "spring 1 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "negative stiffness",
+    "input": "extension -2 7",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "no springs",
+    "input": "springs",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "zero stiffness in series",
+    "input": "springs 1 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "negative diameter",
+    "input": "wire 1 -2 100 .3",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "zero extension of wire",
+    "input": "wire 1 2 100 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "nonfinite load",
+    "input": "extension 200 NaN",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "reject hexadecimal input",
+    "input": "spring 0xa .05",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "missing parameter",
+    "input": "wire 1 2 3",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "overflow",
+    "input": "spring 1e300 1e-100",
+    "expected": "OUT_OF_RANGE"
+  },
+  {
+    "name": "unknown mode",
+    "input": "toString 1",
+    "expected": "UNKNOWN_MODE"
+  },
+  {
+    "name": "forward extension 1",
+    "input": "extension 6 73",
+    "expected": [
+      12.166666666666666,
+      444.0833333333333
+    ]
+  },
+  {
+    "name": "forward extension 2",
+    "input": "extension 67 100",
+    "expected": [
+      1.492537313432836,
+      74.6268656716418
+    ]
+  },
+  {
+    "name": "forward extension 3",
+    "input": "extension 66 -70",
+    "expected": [
+      -1.0606060606060606,
+      37.121212121212125
+    ]
+  },
+  {
+    "name": "forward extension 4",
+    "input": "extension 51 -49",
+    "expected": [
+      -0.9607843137254902,
+      23.53921568627451
+    ]
+  },
+  {
+    "name": "forward extension 5",
+    "input": "extension 68 -12",
+    "expected": [
+      -0.17647058823529413,
+      1.0588235294117647
+    ]
+  },
+  {
+    "name": "forward extension 6",
+    "input": "extension 75 -26",
+    "expected": [
+      -0.3466666666666667,
+      4.506666666666667
+    ]
+  },
+  {
+    "name": "forward extension 7",
+    "input": "extension 77 -63",
+    "expected": [
+      -0.8181818181818182,
+      25.772727272727273
+    ]
+  },
+  {
+    "name": "forward extension 8",
+    "input": "extension 14 -34",
+    "expected": [
+      -2.4285714285714284,
+      41.285714285714285
+    ]
+  },
+  {
+    "name": "forward extension 9",
+    "input": "extension 53 -34",
+    "expected": [
+      -0.6415094339622641,
+      10.90566037735849
+    ]
+  },
+  {
+    "name": "forward extension 10",
+    "input": "extension 35 -17",
+    "expected": [
+      -0.4857142857142857,
+      4.128571428571429
+    ]
+  },
+  {
+    "name": "forward extension 11",
+    "input": "extension 99 -73",
+    "expected": [
+      -0.7373737373737373,
+      26.914141414141415
+    ]
+  },
+  {
+    "name": "forward extension 12",
+    "input": "extension 40 -17",
+    "expected": [
+      -0.425,
+      3.6125
+    ]
+  },
+  {
+    "name": "forward extension 13",
+    "input": "extension 73 -95",
+    "expected": [
+      -1.3013698630136987,
+      61.81506849315068
+    ]
+  },
+  {
+    "name": "forward extension 14",
+    "input": "extension 26 58",
+    "expected": [
+      2.230769230769231,
+      64.6923076923077
+    ]
+  },
+  {
+    "name": "forward extension 15",
+    "input": "extension 26 -82",
+    "expected": [
+      -3.1538461538461537,
+      129.30769230769232
+    ]
+  },
+  {
+    "name": "forward extension 16",
+    "input": "extension 70 -71",
+    "expected": [
+      -1.0142857142857142,
+      36.00714285714286
+    ]
+  }
+]
